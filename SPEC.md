@@ -18,6 +18,8 @@ Confirmed intent: fully open-source software. Working design baseline (subject t
 | F10 | Localization | Support Belgian identifiers and applicable tax categories, exemptions, reverse charge, allowances and rounding based on verified rules |
 
 ## Non-functional requirements
+Preferred initial baseline, pending final approval: Frappe v16 and ERPNext v16, a self-hosted native app with a Frappe-independent Python core, local UBL processing and database-backed outbox and inbox.
+
 Multi-company isolation, secure credential storage, auditable transitions, durable asynchronous processing, bounded retries, reproducible tests, documented installation and upgrade paths. No automatic financial posting of incoming invoices. No silent monetary adjustments. Support only explicitly tested Frappe/ERPNext versions.
 
 ## Open questions

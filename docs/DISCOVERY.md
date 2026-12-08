@@ -2,6 +2,8 @@
 
 Evidence checked on 8 December 2026. All decisions below are proposals. The Roadmap discovery exit requires owner review of the ADRs and requirements.
 
+This report records the initial comparison. The subsequent owner preference is the v16 pair, a native app with an independent Python core and AGPL-3.0 as the leading license candidate. Final approval remains pending. See the [provider follow-up](research/PROVIDERS.md) and [engineering and licensing follow-up](research/ENGINEERING.md) for updated priorities and evidence.
+
 ## Decision matrix
 
 | Area | Option | Evidence and trade-off | Proposal |

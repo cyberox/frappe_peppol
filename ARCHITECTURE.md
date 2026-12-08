@@ -28,4 +28,6 @@ Inbound: authenticated notification/poll → fetch original payload → archive 
 Peppol Settings, Peppol Provider, Peppol Participant, Peppol Document, Peppol Transmission Attempt. Define permissions, uniqueness, retention and migrations before coding. Store original XML privately with checksums. Keep invoice data out of routine logs.
 
 ## Deployment
+Keep database outbox and inbox persistence in the Frappe integration. Commit outgoing work with the originating application transaction. Persist incoming payload and deduplication state before acknowledging to the provider. Treat worker scheduling as a wake-up mechanism and reconcile pending work from the database after restart. See the [engineering follow-up](docs/research/ENGINEERING.md).
+
 Native Frappe app rather than a separate sidecar initially. Use Frappe workers/scheduler and transactional outbox or equivalent durable enqueue mechanism. Evaluate validation runtime dependencies and Bench compatibility before choosing packaging tools.
