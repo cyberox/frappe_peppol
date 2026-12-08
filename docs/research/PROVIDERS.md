@@ -28,6 +28,8 @@ Review date: 8 December 2026. **Documented** means the vendor publishes the feat
 
 ## Small-business evaluation
 
+The [accepted strategy](../adr/0003-provider-strategy.md) sequences the Mock Provider first. The following comparison priorities apply only to future evaluation of real Access Points.
+
 Evaluate Peppyrus first for affordability and Scrada Full in parallel for integration fit. Keep A-Cube Belgium as the next candidate for a test-network comparison. Compare written total annual cost for one Belgian company at 10 and 100 documents per month with a 50/50 inbound/outbound split. Include onboarding, recurring minimum, document overage, extra participants, API access, archive/export, VAT, support and exit costs. For free plans, verify caps, partner or company eligibility, production API coverage, inbound retention and whether quotas block reception. Verify contracting entity, DPA, residence/subprocessors, CBE/SMP migration and data export. Require manual reconciliation if a provider can neither identify an ambiguous submission by stable reference nor guarantee safe replay. [OpenPeppol provider register](https://peppol.org/members/peppol-certified-service-providers)
 
 ## Offline mock and contract tests

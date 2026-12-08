@@ -13,4 +13,4 @@ Read README.md, SPEC.md, ARCHITECTURE.md, ROADMAP.md and docs/adr/ before implem
 - Make small reviewable changes with tests. Report commands actually run, failures, assumptions and unresolved issues. Do not claim compliance from passing unit tests.
 - Update specs and ADRs when decisions change; maintain backward-compatible migrations where practical.
 
-First task: perform the discovery phase in ROADMAP.md, produce a version/provider/license decision matrix, and stop for review before scaffolding.
+Discovery and architecture approval are complete. Start implementation only when authorized, using docs/IMPLEMENTATION_HANDOFF.md and the phase boundaries in ROADMAP.md.

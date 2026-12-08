@@ -1,6 +1,6 @@
 # Engineering and licensing research
 
-Review date: 8 December 2026. These are proposals based on public upstream documentation and the source snapshots recorded in [initial discovery](../DISCOVERY.md). Runtime compatibility and redistribution checks remain open.
+Review date: 8 December 2026. The owner accepted Docker-based VS Code Dev Containers, GitHub Actions and AGPL-3.0-only. The implementation options below draw on public upstream documentation and the source snapshots recorded in [initial discovery](../DISCOVERY.md). Runtime compatibility and redistribution checks remain open.
 
 ## Development and release
 
@@ -15,11 +15,11 @@ Review date: 8 December 2026. These are proposals based on public upstream docum
 
 Keep the core inside the app repository. Verify that canonical billing types, Decimal calculations, XML parsing/generation, localization and validation can be imported and exercised without initializing Frappe, a database or a provider. Pass validation artifacts and policy explicitly. Keep ERPNext mapping, credentials, worker execution, transactions, tenant access and queues in app integration. Avoid a separate release pipeline, public API stability promise and plugin framework until there is a second concrete consumer. Extract only after a stable API surface, independent install/tests and a sustainable runtime and artifact distribution plan are demonstrated.
 
-## AGPL-3.0 candidate
+## AGPL-3.0-only and third-party terms
 
 | Component | Compatibility assessment and remaining work |
 |---|---|
-| Project and ERPNext | AGPLv3 section 13 requires a corresponding source offer to remote users interacting with a modified covered program. GPLv3 and AGPLv3 section 13 permit qualifying combinations, preserving the respective grants and applying the network terms as specified. Confirm the exact notices on the selected v16 sources, extent of any combined work and hosted source-offer mechanism before publishing. Exact SPDX variant remains for owner approval. [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html) · [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) · [ERPNext license](https://github.com/frappe/erpnext/blob/version-16/license.txt) |
+| Project and ERPNext | The project uses AGPL-3.0-only. AGPLv3 section 13 requires a corresponding source offer to remote users interacting with a modified covered program. GPLv3 and AGPLv3 section 13 permit qualifying combinations, preserving the respective grants and applying the network terms as specified. Confirm the exact notices on the selected v16 sources, extent of any combined work and hosted source-offer mechanism before publishing. [GNU AGPLv3](https://www.gnu.org/licenses/agpl-3.0.html) · [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) · [ERPNext license](https://github.com/frappe/erpnext/blob/version-16/license.txt) |
 | Frappe and ERPGulf | MIT can generally be combined with AGPLv3 while preserving original copyright and permission notices. ERPGulf's pinned top-level notice has placeholders. Verify actual contributor notices and file provenance before reuse. [Frappe license](https://github.com/frappe/frappe/blob/version-16/license.txt) · [ERPGulf pinned license](https://github.com/ERPGulf/einvoice_erpgulf/blob/c3b2fe7ed86e53ed071787a7bc2729dd6467471c/license.txt) |
 | ALYF | GPLv3-family code may qualify under section 13. Keep copied code's grant and source obligations distinct. Prefer reusing design and test ideas. ALYF's artifact directory has its own notices. Review exact grants per file and include notices before any reuse. [ALYF source](https://github.com/alyf-de/eu_einvoice/tree/ee51be41b2539e7c1600d64ea34e650b7577a74d) |
 | Candidate runtime dependencies | lxml uses a BSD license and depends on native XML libraries whose notices and versions must be inventoried. Evaluate SaxonC-HE on the selected v16 Python and image architecture. Review the exact SaxonC distribution, its MPL terms and any embedded components or additional notices. Exclude commercial editions from the proposed baseline. Verify runtime operation without networking, including resource resolution and execution limits. [lxml license](https://lxml.de/credits.html) · [SaxonC](https://www.saxonica.com/saxon-c/index.xml) · [MPL 2.0](https://www.mozilla.org/MPL/2.0/) |

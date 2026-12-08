@@ -1,6 +1,37 @@
-# ADR 0002: Open-source license
-Status: Proposed; selection pending
+# ADR 0002: Project license and upstream reuse
 
-AGPL-3.0 is the preferred candidate following owner review. The exact SPDX variant and source-offer approach remain open. Verify the pinned dependency tree, inherited notices, GNU section 13 combination terms and per-artifact redistribution rights before release. See [the licensing review](../research/ENGINEERING.md#agpl-30-candidate).
+**Status:** Accepted
 
-Fully open-source functionality is a confirmed goal. Consider AGPL-3.0 for network copyleft or GPL-3.0 for alignment with ERPNext. Review dependency and reuse compatibility and exact license variants before selection. No LICENSE file is supplied until approved.
+**Decision date:** 2026-12-08
+
+## Context
+
+Initial discovery considered GPLv3 and AGPLv3 and examined ERPGulf and ALYF.
+
+## Decision
+
+License project code under AGPL-3.0-only. Use ERPGulf and ALYF as technical references only during initial implementation. Preserve independent third-party terms.
+
+## Alternatives considered
+
+GPL-3.0-only and selective upstream code reuse.
+
+## Rationale
+
+AGPLv3 supports the owner's network copyleft preference. Reference-only reuse avoids inheriting implementation and provenance issues during initial development.
+
+## Positive consequences
+
+Contributors have one explicit project license.
+
+## Negative consequences
+
+Modified network deployments must address the applicable source-offer obligations.
+
+## Risks and verification requirements
+
+Verify dependency licenses, notices, section 13 combination terms, source-offer mechanics and artifact redistribution before release. Do not copy upstream implementation code.
+
+## Related references and ADRs
+
+[LICENSE](../../LICENSE) · [Licensing research](../research/ENGINEERING.md#agpl-30-only-and-third-party-terms) · [ADR 0006](0006-validation.md)

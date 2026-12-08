@@ -1,14 +1,14 @@
 # Product specification
 
 ## Scope
-Confirmed intent: fully open-source software. Working design baseline (subject to owner approval): self-hosted Frappe app, ERPNext integration, provider independence, Belgium first, inbound/outbound billing. No own access point operation in initial scope.
+The approved baseline is a fully open-source, self-hosted native Frappe v16 app for ERPNext v16. The project covers inbound and outbound billing, Belgium first, with internationally extensible localization and provider-independent transport. Operating an Access Point is outside initial scope.
 
-## Functional requirements (proposed)
+## Functional requirements
 | ID | Requirement | Acceptance criterion |
 |---|---|---|
 | F01 | Company-specific configuration | Authorized users configure participant identifiers, environment and provider; secrets never appear in logs |
 | F02 | Outbound invoices and credit notes | Submitted ERPNext sales documents map to UBL 2.1 Invoice/CreditNote with correct references and totals |
-| F03 | Offline validation | XML schema and applicable EN 16931/Peppol BIS rules run locally; actionable errors block dispatch |
+| F03 | Offline validation | Official version-pinned XML schema and applicable EN 16931/Peppol BIS rules run locally. Actionable errors block dispatch. |
 | F04 | Participant discovery | Check recipient capability for the intended document/process; distinguish not found from lookup failure |
 | F05 | Transport | Send validated immutable payload via configured adapter; persist correlation and provider IDs |
 | F06 | Status | Reconcile provider status; distinguish API acceptance, delivery and business acceptance where supported |
@@ -18,9 +18,9 @@ Confirmed intent: fully open-source software. Working design baseline (subject t
 | F10 | Localization | Support Belgian identifiers and applicable tax categories, exemptions, reverse charge, allowances and rounding based on verified rules |
 
 ## Non-functional requirements
-Preferred initial baseline, pending final approval: Frappe v16 and ERPNext v16, a self-hosted native app with a Frappe-independent Python core, local UBL processing and database-backed outbox and inbox.
+The Python core is independent of Frappe and ERPNext. UBL generation, parsing and validation run locally. Frappe owns database-backed outbox and inbox processing. Multi-company isolation is mandatory from the first release, including configuration, credentials, permissions, background processing, deduplication and archives. Implement the Mock Provider before any real Access Point.
 
 Multi-company isolation, secure credential storage, auditable transitions, durable asynchronous processing, bounded retries, reproducible tests, documented installation and upgrade paths. No automatic financial posting of incoming invoices. No silent monetary adjustments. Support only explicitly tested Frappe/ERPNext versions.
 
 ## Open questions
-License; target versions; first provider; supported currencies and tax scenarios; retention obligations; inbound matching and attachment policy; provider capability differences; deployment and migration strategy. Verify Belgian legal scope and current rules independently.
+See the [implementation handoff](docs/IMPLEMENTATION_HANDOFF.md) for verification gates. Supported currencies and fiscal scenarios, retention, inbound matching, attachment policy, first real provider and detailed deployment and migration choices remain open.

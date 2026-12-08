@@ -1,6 +1,37 @@
-# ADR 0003: Provider strategy
-Status: Proposed
+# ADR 0003: Provider independence and mock-first delivery
 
-Evaluate Peppyrus for low-volume adoption and Scrada Full for integration fit, with A-Cube Belgium as another test-network candidate. Use a test-only offline fake and a shared contract suite. Make idempotency, exact process lookup, original UBL retrieval and callback support explicit capabilities. Require an authenticated inbound path and a documented ambiguous-send recovery procedure. See [provider research](../research/PROVIDERS.md).
+**Status:** Accepted
 
-Use authorized external access points via independent adapters; keep offline XML features usable without them. Select one initial provider after sandbox and contract review, then validate the abstraction with a second. Operating an own access point is out of initial scope. No provider has been selected.
+**Decision date:** 2026-12-08
+
+## Context
+
+Discovery compared authorized Access Points and an offline mock.
+
+## Decision
+
+Keep provider transport behind a common contract. Implement the Mock Provider first. Leave the first real Access Point open. Keep local XML functionality independent of external accounts.
+
+## Alternatives considered
+
+Start with one live vendor, or operate an Access Point.
+
+## Rationale
+
+The mock makes lifecycle behavior testable before vendor onboarding.
+
+## Positive consequences
+
+Offline tests can reproduce deterministic delivery, retries and failure states.
+
+## Negative consequences
+
+Mock evidence cannot establish production interoperability or pricing.
+
+## Risks and verification requirements
+
+Confirm plan entitlement, original payload retrieval, authenticated inbound, status and safe reconciliation before selecting a real provider. Treat callbacks and idempotency as contracted capabilities.
+
+## Related references and ADRs
+
+[Provider research](../research/PROVIDERS.md) · [ADR 0001](0001-app-boundaries.md)

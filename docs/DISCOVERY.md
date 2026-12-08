@@ -1,8 +1,8 @@
 # Peppol discovery review
 
-Evidence checked on 8 December 2026. All decisions below are proposals. The Roadmap discovery exit requires owner review of the ADRs and requirements.
+Initial evidence checked on 8 December 2026. The review requests below record the original discovery exit criteria.
 
-This report records the initial comparison. The subsequent owner preference is the v16 pair, a native app with an independent Python core and AGPL-3.0 as the leading license candidate. Final approval remains pending. See the [provider follow-up](research/PROVIDERS.md) and [engineering and licensing follow-up](research/ENGINEERING.md) for updated priorities and evidence.
+This report preserves the historical comparison and its recommendations. The owner has since accepted the v16 pair, the native app with an independent Python core, AGPL-3.0-only and a Mock Provider first. The historical GPL preference and real-provider ordering below are superseded. The first real Access Point remains open. See the [accepted ADRs](adr/README.md), [provider follow-up](research/PROVIDERS.md) and [engineering follow-up](research/ENGINEERING.md).
 
 ## Decision matrix
 
@@ -51,7 +51,7 @@ Keep ADR 0001's native app with independent standards, localization, provider an
 | Hostile XML or attachments | Disable DTDs, external entities and network resolution in parsing and transformation. Bound payload size, nesting, attachment expansion and execution time. Load only vetted, pinned stylesheets. Quarantine failures and avoid fetching arbitrary document links. |
 | Data disclosure or premature posting | Use restricted private originals, secrets with least privilege, redacted logs and audited access. Deduplicate inbound documents before creating reviewable drafts and quarantine ambiguous supplier or company matches. Test archive access and backup/restore. |
 
-## Decisions and evidence still needed
+## Historical review requests
 
 1. Approve the native app boundary, target v16 pair or a funded v15 requirement, and the exact SPDX license choice. Keep ADRs proposed until approval.
 2. Approve Scrada Full for a contract review and sandbox evaluation, with A-Cube Belgium as the next option. Require authenticated polling or verified callbacks, invoice and credit-note round trips, original UBL retrieval, documented status evidence and recovery after a lost response. Verify onboarding, price and operational terms before selecting the adapter.
