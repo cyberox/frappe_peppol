@@ -1,6 +1,6 @@
 # Implementation handoff
 
-Frappe Peppol is a fully open-source, self-hosted billing integration for inbound and outbound structured invoices and credit notes. Discovery and architecture approval are complete. The repository contains planning, research, accepted ADRs and the project license. Implementation has yet to start.
+Frappe Peppol is a fully open-source, self-hosted billing integration for inbound and outbound structured invoices and credit notes. Discovery and architecture approval are complete. The [development setup](DEVELOPMENT.md) records the Phase 1 baseline and verification status.
 
 ## Approved baseline
 

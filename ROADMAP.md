@@ -1,6 +1,6 @@
 # Roadmap
 
-**Completed:** Discovery and owner approval of the [architecture decisions](docs/adr/README.md). Every implementation phase is pending. See the [handoff](docs/IMPLEMENTATION_HANDOFF.md) for cross-phase verification gates.
+**Completed:** Discovery and owner approval of the [architecture decisions](docs/adr/README.md). Phase 1 is under review. See the [development setup](docs/DEVELOPMENT.md) for verification status and the [handoff](docs/IMPLEMENTATION_HANDOFF.md) for cross-phase verification gates.
 
 ## Phase 1 — Project scaffolding and reproducible development environment
 

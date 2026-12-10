@@ -2,7 +2,7 @@
 
 A fully open-source, self-hosted, provider-independent Peppol e-invoicing project for Frappe v16 and ERPNext v16.
 
-**Status:** Discovery and architecture approval are complete. Implementation starts in Phase 1. See the [implementation handoff](docs/IMPLEMENTATION_HANDOFF.md).
+**Status:** Phase 1 scaffolding is available for review. See the [development setup](docs/DEVELOPMENT.md) and [implementation handoff](docs/IMPLEMENTATION_HANDOFF.md).
 
 The project aims to support outbound and inbound invoices and credit notes, with Belgium as the first localization. Local UBL generation, import and validation should work without a provider subscription. Network transport requires an authorized access point and may incur external fees.
 

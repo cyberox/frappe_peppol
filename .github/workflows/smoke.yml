@@ -1,0 +1,30 @@
+name: Fresh-site smoke test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fresh-site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      COMPOSE_PROJECT_NAME: peppol-smoke
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+      - name: Start the pinned development stack
+        run: docker compose -f .devcontainer/compose.yaml up --build --wait
+      - name: Install and verify apps on a synthetic site
+        run: docker compose -f .devcontainer/compose.yaml exec -T bench bash /workspace/frappe_peppol/.devcontainer/bootstrap.sh
+      - name: Show container logs on failure
+        if: failure()
+        run: docker compose -f .devcontainer/compose.yaml logs --no-color
+      - name: Remove the synthetic stack
+        if: always()
+        run: docker compose -f .devcontainer/compose.yaml down --volumes

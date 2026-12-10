@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "frappe_peppol"
+dynamic = ["version"]
+description = "Provider-independent Peppol integration for Frappe and ERPNext"
+readme = "README.md"
+requires-python = ">=3.14,<3.15"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+
+[tool.hatch.version]
+path = "frappe_peppol/__init__.py"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.65.0,<17"
+erpnext = ">=16.63.0,<17"

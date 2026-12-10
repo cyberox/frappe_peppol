@@ -1,0 +1,44 @@
+name: frappe-peppol
+
+services:
+  bench:
+    build:
+      context: .
+    init: true
+    command: ["sleep", "infinity"]
+    volumes:
+      - ..:/workspace/frappe_peppol
+      - sites:/home/frappe/frappe-bench/sites
+    environment:
+      DB_ROOT_PASSWORD: synthetic-root
+      SITE_ADMIN_PASSWORD: synthetic-admin
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.8.6@sha256:78a5047d3ba33975f183f183c2464cc7f1eab13ec8667e57cc9a5821d6da7577
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MARIADB_ROOT_PASSWORD: synthetic-root
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  redis:
+    image: redis:7.4.8@sha256:3e0669e42d4fe421c9dea0ba5fbc04d336b80b4f32a6c7d25bee3a1d089288a1
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db:
+  sites:
